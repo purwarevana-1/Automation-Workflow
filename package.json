@@ -1,0 +1,26 @@
+{
+  "name": "ai-workforce",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Modular multi-agent AI Workforce with least-privilege governance and local-first AI routing",
+  "type": "module",
+  "scripts": {
+    "build": "tsc -b tsconfig.json",
+    "typecheck": "tsc -b tsconfig.json --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "dev:cli": "pnpm --filter @ai-workforce/cli start",
+    "dev:api": "pnpm --filter @ai-workforce/api-server dev",
+    "dev:web": "pnpm --filter @ai-workforce/web-dashboard dev"
+  },
+  "devDependencies": {
+    "@types/node": "^22.13.0",
+    "tsx": "^4.19.3",
+    "typescript": "^5.8.2",
+    "vitest": "^3.0.8"
+  },
+  "engines": {
+    "node": ">=22.0.0",
+    "pnpm": ">=10.0.0"
+  }
+}

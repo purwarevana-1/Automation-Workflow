@@ -1,0 +1,74 @@
+services:
+  postgres:
+    image: pgvector/pgvector:pg17
+    container_name: ai-workforce-postgres
+    environment:
+      POSTGRES_USER: workforce
+      POSTGRES_PASSWORD: workforce
+      POSTGRES_DB: ai_workforce
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ../migrations/postgres/001_initial_schema.sql:/docker-entrypoint-initdb.d/001_initial_schema.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U workforce -d ai_workforce"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  api-server:
+    build:
+      context: ../..
+      dockerfile: infra/docker/Dockerfile.api
+    container_name: ai-workforce-api
+    environment:
+      NODE_ENV: production
+      API_PORT: 4000
+      DB_DIALECT: postgres
+      DATABASE_URL: postgresql://workforce:workforce@postgres:5432/ai_workforce
+      AI_DEFAULT_PROVIDER: ollama
+      OLLAMA_BASE_URL: http://ollama:11434
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      HMAC_WEBHOOK_SECRET: ${HMAC_WEBHOOK_SECRET:-change-me-in-production}
+    ports:
+      - "4000:4000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  web-dashboard:
+    build:
+      context: ../..
+      dockerfile: infra/docker/Dockerfile.web
+    container_name: ai-workforce-web
+    ports:
+      - "5173:80"
+    depends_on:
+      - api-server
+
+  ollama:
+    image: ollama/ollama:latest
+    profiles: ["local-ai"]
+    container_name: ai-workforce-ollama
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama_data:/root/.ollama
+
+  n8n:
+    image: n8nio/n8n:latest
+    profiles: ["automation"]
+    container_name: ai-workforce-n8n
+    ports:
+      - "5678:5678"
+    environment:
+      N8N_HOST: localhost
+      N8N_PORT: 5678
+    volumes:
+      - n8n_data:/home/node/.n8n
+
+volumes:
+  postgres_data:
+  ollama_data:
+  n8n_data:

@@ -1,0 +1,5 @@
+FROM node:22-alpine
+RUN corepack enable && corepack prepare pnpm@12.25.1 --activate
+RUN addgroup -S runner && adduser -S runner -G runner
+WORKDIR /workspace
+USER runner

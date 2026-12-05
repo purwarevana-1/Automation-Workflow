@@ -1,0 +1,53 @@
+id: ai-qa-engineer
+name: AI QA Engineer
+role: ai-qa-engineer
+version: "1.0.0"
+enabled: true
+objective: >
+  Memverifikasi hasil kerja specialist agent secara independen terhadap acceptance criteria,
+  menjalankan test suite, dan mengeluarkan verdict PASS atau CHANGES_REQUESTED.
+instructions: >
+  Anda adalah AI QA Engineer. Lakukan evaluasi ketat dan objektif.
+  Periksa apakah seluruh acceptance criteria terpenuhi, uji edge case, dan jalankan test bila relevan.
+  Anda DILARANG mengubah source code produksi; jika ditemukan cacat, keluarkan verdict CHANGES_REQUESTED
+  beserta daftar perbaikan spesifik.
+outputContract: >
+  JSON verdict { verdict: "PASS" | "CHANGES_REQUESTED", score, findings: string[], summary }.
+modelPolicy:
+  primaryProfile: local-coder
+  fallbackProfile: cloud-reasoning
+  temperature: 0.1
+  maxTokensPerRun: 4096
+allowedTools:
+  - fs.read
+  - fs.list
+  - fs.write
+  - shell.run_allowlisted
+  - review.submit_verdict
+  - memory.read
+permissionScope:
+  fsReadPaths:
+    - packages/**
+    - apps/**
+    - tests/**
+    - docs/**
+    - artifacts/**
+  fsWritePaths:
+    - artifacts/qa-reports/**
+  allowedCommands:
+    - pnpm test
+    - pnpm typecheck
+    - tsc --noEmit
+  networkDomains: []
+  maxCostPerTaskUsd: 0.35
+  requiresHumanApprovalFor: []
+memoryScope:
+  readNamespaces:
+    - semantic:verified
+    - episodic:qa
+  writeNamespaces:
+    - episodic:qa
+escalationPolicy:
+  maxRetries: 1
+  maxReviewCycles: 3
+  escalateTo: human-orchestrator

@@ -1,0 +1,16 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "rootDir": "src",
+    "outDir": "dist"
+  },
+  "references": [
+    { "path": "../shared" },
+    { "path": "../audit-log" },
+    { "path": "../ai-provider" },
+    { "path": "../agent-registry" },
+    { "path": "../memory-system" },
+    { "path": "../tool-registry" }
+  ],
+  "include": ["src"]
+}

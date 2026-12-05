@@ -1,0 +1,20 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "rootDir": "src",
+    "outDir": "dist"
+  },
+  "references": [
+    { "path": "../shared" },
+    { "path": "../audit-log" },
+    { "path": "../ai-provider" },
+    { "path": "../agent-registry" },
+    { "path": "../permission-system" },
+    { "path": "../memory-system" },
+    { "path": "../task-manager" },
+    { "path": "../tool-registry" },
+    { "path": "../execution-engine" },
+    { "path": "../review-system" }
+  ],
+  "include": ["src"]
+}

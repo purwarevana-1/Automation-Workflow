@@ -1,0 +1,18 @@
+{
+  "files": [],
+  "references": [
+    { "path": "packages/shared" },
+    { "path": "packages/audit-log" },
+    { "path": "packages/ai-provider" },
+    { "path": "packages/agent-registry" },
+    { "path": "packages/permission-system" },
+    { "path": "packages/tool-registry" },
+    { "path": "packages/memory-system" },
+    { "path": "packages/task-manager" },
+    { "path": "packages/execution-engine" },
+    { "path": "packages/review-system" },
+    { "path": "packages/orchestrator" },
+    { "path": "apps/cli" },
+    { "path": "apps/api-server" }
+  ]
+}

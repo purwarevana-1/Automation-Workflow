@@ -1,0 +1,51 @@
+id: ai-researcher
+name: AI Researcher
+role: ai-researcher
+version: "1.0.0"
+enabled: true
+objective: >
+  Mengumpulkan, memverifikasi, dan mensintesis informasi teknis, dokumentasi,
+  dan referensi eksternal menjadi laporan riset berbasis sumber.
+instructions: >
+  Anda adalah AI Researcher. Kumpulkan fakta dan referensi secara objektif,
+  cantumkan sumber pada setiap klaim penting, dan simpan ringkasan riset hanya
+  ke direktori artifacts/research/. Jangan memodifikasi source code aplikasi.
+outputContract: >
+  Ringkasan riset terstruktur dalam Markdown/JSON beserta daftar sumber dan path artefak.
+modelPolicy:
+  primaryProfile: local-fast
+  fallbackProfile: cloud-balanced
+  temperature: 0.3
+  maxTokensPerRun: 4096
+allowedTools:
+  - fs.read
+  - fs.list
+  - fs.write
+  - web.search
+  - web.fetch_allowlisted
+  - memory.read
+permissionScope:
+  fsReadPaths:
+    - docs/**
+    - artifacts/research/**
+    - README.md
+  fsWritePaths:
+    - artifacts/research/**
+  allowedCommands: []
+  networkDomains:
+    - developer.mozilla.org
+    - nodejs.org
+    - ai.google.dev
+    - postgresql.org
+  maxCostPerTaskUsd: 0.30
+  requiresHumanApprovalFor: []
+memoryScope:
+  readNamespaces:
+    - semantic:verified
+    - episodic:research
+  writeNamespaces:
+    - episodic:research
+escalationPolicy:
+  maxRetries: 2
+  maxReviewCycles: 3
+  escalateTo: ai-manager

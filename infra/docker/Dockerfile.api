@@ -1,0 +1,14 @@
+FROM node:22-alpine AS base
+RUN corepack enable && corepack prepare pnpm@12.25.1 --activate
+WORKDIR /app
+
+COPY package.json pnpm-workspace.yaml tsconfig.base.json tsconfig.json ./
+COPY config ./config
+COPY packages ./packages
+COPY apps/api-server ./apps/api-server
+
+RUN pnpm install --frozen-lockfile || pnpm install
+RUN pnpm build
+
+EXPOSE 4000
+CMD ["node", "apps/api-server/dist/main.js"]

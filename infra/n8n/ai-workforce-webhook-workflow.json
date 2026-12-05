@@ -1,0 +1,49 @@
+{
+  "name": "AI Workforce — Signed Directive Trigger",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [{ "field": "hours", "hoursInterval": 24 }]
+        }
+      },
+      "name": "Daily Schedule",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1,
+      "position": [240, 300]
+    },
+    {
+      "parameters": {
+        "jsCode": "const crypto = require('crypto');\nconst payload = JSON.stringify({\n  source: 'n8n-daily-digest',\n  title: 'Daily Engineering & Research Summary',\n  description: 'Review completed tasks and generate executive summary report.',\n  idempotencyKey: 'daily-' + new Date().toISOString().slice(0, 10)\n});\nconst secret = $env.HMAC_WEBHOOK_SECRET || 'change-me-in-production';\nconst sig = 'sha256=' + crypto.createHmac('sha256', secret).update(payload).digest('hex');\nreturn [{ json: { payload, sig } }];"
+      },
+      "name": "Sign Payload (HMAC-SHA256)",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [480, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://api-server:4000/api/webhooks/trigger",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            { "name": "Content-Type", "value": "application/json" },
+            { "name": "x-workforce-signature", "value": "={{$json.sig}}" }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{$json.payload}}"
+      },
+      "name": "Trigger AI Workforce",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4,
+      "position": [720, 300]
+    }
+  ],
+  "connections": {
+    "Daily Schedule": { "main": [[{ "node": "Sign Payload (HMAC-SHA256)", "type": "main", "index": 0 }]] },
+    "Sign Payload (HMAC-SHA256)": { "main": [[{ "node": "Trigger AI Workforce", "type": "main", "index": 0 }]] }
+  }
+}

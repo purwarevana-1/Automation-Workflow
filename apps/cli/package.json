@@ -1,0 +1,15 @@
+{
+  "name": "@ai-workforce/cli",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "./dist/index.js",
+  "scripts": {
+    "build": "tsc -b",
+    "start": "tsx src/index.ts"
+  },
+  "dependencies": {
+    "@ai-workforce/orchestrator": "workspace:*",
+    "@ai-workforce/shared": "workspace:*"
+  }
+}

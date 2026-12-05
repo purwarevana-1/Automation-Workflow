@@ -1,0 +1,36 @@
+{
+  "version": "1.0.0",
+  "defaultProvider": "ollama",
+  "profiles": {
+    "local-fast": {
+      "provider": "ollama",
+      "modelEnvKey": "OLLAMA_MODEL_FAST",
+      "defaultModel": "llama3.1:8b",
+      "fallbackProfile": "cloud-balanced",
+      "costPer1kInputUsd": 0,
+      "costPer1kOutputUsd": 0
+    },
+    "local-coder": {
+      "provider": "ollama",
+      "modelEnvKey": "OLLAMA_MODEL_CODER",
+      "defaultModel": "qwen2.5-coder:7b",
+      "fallbackProfile": "cloud-reasoning",
+      "costPer1kInputUsd": 0,
+      "costPer1kOutputUsd": 0
+    },
+    "cloud-balanced": {
+      "provider": "gemini",
+      "modelEnvKey": "GEMINI_MODEL_BALANCED",
+      "defaultModel": "gemini-2.5-flash",
+      "costPer1kInputUsd": 0.00015,
+      "costPer1kOutputUsd": 0.0006
+    },
+    "cloud-reasoning": {
+      "provider": "gemini",
+      "modelEnvKey": "GEMINI_MODEL_REASONING",
+      "defaultModel": "gemini-2.5-pro",
+      "costPer1kInputUsd": 0.00125,
+      "costPer1kOutputUsd": 0.005
+    }
+  }
+}
